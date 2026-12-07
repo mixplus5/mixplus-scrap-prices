@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B3D2E">
+<title>MixPlus+ | لوحة تعديل الأسعار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#0B3D2E; --brand-2:#1E6F52; --accent:#8FD8B4;
+    --ink:#12261F; --ink-soft:#5E7469; --line:#E2EAE4; --bg:#F5F8F6; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 16px}
+  header{background:var(--brand);color:#fff;padding:18px 0 20px}
+  header .brandrow{display:flex;align-items:center;gap:11px}
+  .logo{
+    width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.13);
+    display:grid;place-items:center;font-weight:800;font-size:16px;border:1px solid rgba(255,255,255,.2)
+  }
+  .brandname{font-weight:800;font-size:16px}
+  .brandtag{font-size:12px;color:#D8E8DF}
+  h1{font-size:19px;margin:14px 0 0;font-weight:800}
+  .sub{font-size:13px;color:#CFE3D8;margin:5px 0 0;line-height:1.6}
+  main{padding:18px 0 120px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,40,30,.04)
+  }
+  .card h2{font-size:15px;margin:0 0 12px;font-weight:800;color:var(--brand)}
+  label.f{display:block;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin:0 0 5px}
+  input[type=text],input[type=password],input[type=number],textarea{
+    width:100%;font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--line);
+    border-radius:11px;background:#FAFCFA;color:var(--ink)
+  }
+  input:focus,textarea:focus{outline:2px solid #BFE3CE;border-color:#9FD3B6}
+  textarea{min-height:64px;resize:vertical;line-height:1.6}
+  .field{margin-bottom:12px}
+  .btn{
+    font-family:inherit;font-weight:800;font-size:15px;padding:14px 18px;border-radius:14px;
+    border:1px solid transparent;cursor:pointer;width:100%
+  }
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.primary:disabled{opacity:.55}
+  .btn.ghost{background:#F2F6F3;color:var(--brand);border-color:var(--line)}
+  .btn.small{width:auto;padding:9px 13px;font-size:12.5px;border-radius:11px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .item{
+    display:grid;grid-template-columns:1fr 78px 78px;gap:8px;align-items:center;
+    padding:10px 0;border-bottom:1px dashed var(--line)
+  }
+  .item:last-child{border-bottom:0}
+  .item .nm{font-size:13.5px;font-weight:700;line-height:1.4}
+  .item .nm small{display:block;font-weight:400;color:var(--ink-soft);font-size:11px;margin-top:2px}
+  .item input{padding:9px 6px;text-align:center;font-weight:700}
+  .cols{display:grid;grid-template-columns:1fr 78px 78px;gap:8px;font-size:10.5px;color:#8A9A92;margin-bottom:2px}
+  .imgrow{display:flex;align-items:center;gap:10px;margin-top:8px;grid-column:1/-1}
+  .thumb{width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid var(--line);background:#F2F6F3}
+  .thumb.empty{display:grid;place-items:center;color:#A9B8B0;font-size:16px}
+  .hint{font-size:11.5px;color:var(--ink-soft);line-height:1.7;margin:6px 0 0}
+  .bar{
+    position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:20
+  }
+  .bar .inner{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .bar .btn{flex:1}
+  .status{font-size:12.5px;font-weight:700;text-align:center;margin:10px 0 0;min-height:18px}
+  .status.ok{color:#1E6F52}
+  .status.err{color:#A23B2A}
+  .hidden{display:none!important}
+  .linkrow{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+  .logout{background:none;border:0;color:#CFE3D8;font-family:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="logo">M+</div>
+      <div style="flex:1">
+        <div class="brandname">MixPlus+</div>
+        <div class="brandtag">لوحة تعديل أسعار الشراء</div>
+      </div>
+      <button class="logout hidden" id="logoutBtn" type="button">خروج</button>
+    </div>
+    <h1 id="pageTitle">تحميل…</h1>
+    <p class="sub" id="pageSub">لحظة واحدة…</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- loading -->
+  <div class="card" id="loadingCard">
+    <p class="hint" style="text-align:center">بنجهّز الصفحة…</p>
+  </div>
+
+  <!-- setup: first time -->
+  <div class="card hidden" id="setupCard">
+    <h2>أول مرة — حدّد كلمة السر</h2>
+    <p class="hint">دي كلمة السر اللي هتستخدمها بعد كده عشان تعدّل الأسعار. متكتبهاش في مكان عام، ومحمد بس اللي يعرفها.</p>
+    <div class="field" style="margin-top:12px">
+      <label class="f" for="pw1">كلمة السر (٦ حروف/أرقام على الأقل)</label>
+      <input type="password" id="pw1" autocomplete="new-password" inputmode="text">
+    </div>
+    <div class="field">
+      <label class="f" for="pw2">تأكيد كلمة السر</label>
+      <input type="password" id="pw2" autocomplete="new-password" inputmode="text">
+    </div>
+    <button class="btn primary" id="setupBtn" type="button">حفظ كلمة السر والدخول</button>
+    <p class="status" id="setupStatus"></p>
+  </div>
+
+  <!-- login -->
+  <div class="card hidden" id="loginCard">
+    <h2>تسجيل الدخول</h2>
+    <p class="hint">اكتب كلمة السر اللي حددتها عشان تعدّل الأسعار.</p>
+    <div class="field" style="margin-top:12px">
+      <label class="f" for="pwLogin">كلمة السر</label>
+      <input type="password" id="pwLogin" autocomplete="current-password" inputmode="text">
+    </div>
+    <button class="btn primary" id="loginBtn" type="button">دخول</button>
+    <p class="status" id="loginStatus"></p>
+  </div>
+
+  <!-- editor -->
+  <div id="editor" class="hidden">
+    <div class="card">
+      <h2>إعدادات عامة</h2>
+      <div class="field">
+        <label class="f" for="minQty">أقل كمية بالكيلو</label>
+        <input type="number" id="minQty" inputmode="numeric" min="0" step="1">
+      </div>
+      <div class="field">
+        <label class="f" for="notice">سطر التنبيه (اللي فوق الأسعار)</label>
+        <textarea id="notice"></textarea>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label class="f" for="addr">عنوان الاستلام</label>
+          <input type="text" id="addr" placeholder="مثال: الجيزة — فيصل">
+        </div>
+        <div class="field">
+          <label class="f" for="hours">مواعيد الاستلام</label>
+          <input type="text" id="hours" placeholder="مثال: كل يوم ١٠ص – ٨م">
+        </div>
+      </div>
+    </div>
+
+    <div id="groupsHost"></div>
+
+    <p class="hint" style="text-align:center;padding:0 6px">
+      التعديل بيظهر للناس على طول بعد الحفظ (خلال دقيقة). «آخر تحديث» بيتغيّر تلقائيًا لتاريخ النهارده.
+    </p>
+  </div>
+
+</main>
+
+<div class="bar hidden" id="saveBar">
+  <div class="inner">
+    <button class="btn primary" id="saveBtn" type="button">حفظ التعديلات</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var doc = null;
+  var dirty = false;
+
+  function el(id){ return document.getElementById(id); }
+  function show(id){ el(id).classList.remove('hidden'); }
+  function hide(id){ el(id).classList.add('hidden'); }
+  function status(id, msg, ok){
+    var n = el(id);
+    n.textContent = msg || '';
+    n.className = 'status ' + (msg ? (ok ? 'ok' : 'err') : '');
+  }
+
+  function api(path, opts){
+    return fetch(path, Object.assign({credentials:'same-origin'}, opts || {}));
+  }
+
+  function fmt(v){ return (v === null || v === undefined || v === '') ? '' : String(v); }
+
+  function collect(){
+    var out = {
+      settings: {
+        minQtyKg: el('minQty').value,
+        noticeLine: el('notice').value,
+        address: el('addr').value,
+        hours: el('hours').value
+      },
+      groups: []
+    };
+    Array.prototype.forEach.call(document.querySelectorAll('[data-group]'), function(gEl){
+      var g = { title: gEl.getAttribute('data-title'), icon: gEl.getAttribute('data-icon'), items: [] };
+      Array.prototype.forEach.call(gEl.querySelectorAll('[data-item]'), function(itEl){
+        var name = itEl.getAttribute('data-item');
+        var min = itEl.querySelector('[data-side="min"]').value;
+        var max = itEl.querySelector('[data-side="max"]').value;
+        g.items.push({
+          name: name,
+          sub: itEl.getAttribute('data-sub') || '',
+          condition: itEl.getAttribute('data-cond') || '',
+          priceMin: min === '' ? null : Number(min),
+          priceMax: max === '' ? null : Number(max),
+          image: itEl.getAttribute('data-image') || null
+        });
+      });
+      out.groups.push(g);
+    });
+    return out;
+  }
+
+  function save(silent){
+    var btn = el('saveBtn');
+    if (!silent) { btn.disabled = true; btn.textContent = 'بيحفظ…'; }
+    return api('/api/admin/save', {
+      method:'POST',
+      headers:{'content-type':'application/json'},
+      body: JSON.stringify(collect())
+    }).then(function(r){
+      if (r.status === 401) { location.reload(); throw new Error('auth'); }
+      if (!r.ok) throw new Error('save failed');
+      return r.json();
+    }).then(function(d){
+      dirty = false;
+      if (!silent) status('saveStatus', 'اتحفظ ✓ — التعديل ظاهر للناس دلوقتي (تاريخ آخر تحديث: ' + d.updatedAt + ')', true);
+      return d;
+    }).catch(function(e){
+      if (!silent) status('saveStatus', 'مش اتحفظ. جرّب تاني.', false);
+      throw e;
+    }).finally(function(){
+      if (!silent) { btn.disabled = false; btn.textContent = 'حفظ التعديلات'; }
+    });
+  }
+
+  function buildEditor(){
+    el('minQty').value = fmt(doc.minQtyKg);
+    el('notice').value = fmt(doc.noticeLine);
+    el('addr').value = fmt(doc.address);
+    el('hours').value = fmt(doc.hours);
+
+    var host = el('groupsHost');
+    host.innerHTML = '';
+    (doc.groups || []).forEach(function(g, gi){
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.setAttribute('data-group', String(gi));
+      card.setAttribute('data-title', g.title || '');
+      card.setAttribute('data-icon', g.icon || '');
+      var head = document.createElement('h2');
+      head.textContent = (g.icon ? g.icon + ' ' : '') + (g.title || '');
+      card.appendChild(head);
+
+      var cols = document.createElement('div');
+      cols.className = 'cols';
+      cols.innerHTML = '<span></span><span style="text-align:center">من</span><span style="text-align:center">لـ</span>';
+      card.appendChild(cols);
+
+      (g.items || []).forEach(function(it){
+        var row = document.createElement('div');
+        row.className = 'item';
+        row.setAttribute('data-item', it.name || '');
+        row.setAttribute('data-sub', it.sub || '');
+        row.setAttribute('data-cond', it.condition || '');
+        row.setAttribute('data-image', it.image || '');
+
+        var nm = document.createElement('div');
+        nm.className = 'nm';
+        nm.innerHTML = '';
+        nm.appendChild(document.createTextNode(it.name || ''));
+        var small = document.createElement('small');
+        small.textContent = it.sub || '';
+        nm.appendChild(small);
+
+        var minI = document.createElement('input');
+        minI.type = 'number'; minI.inputMode = 'decimal'; minI.step = '0.25'; minI.min = '0';
+        minI.placeholder = '—'; minI.setAttribute('data-side','min');
+        minI.value = fmt(it.priceMin);
+
+        var maxI = document.createElement('input');
+        maxI.type = 'number'; maxI.inputMode = 'decimal'; maxI.step = '0.25'; maxI.min = '0';
+        maxI.placeholder = '—'; maxI.setAttribute('data-side','max');
+        maxI.value = fmt(it.priceMax);
+
+        row.appendChild(nm); row.appendChild(minI); row.appendChild(maxI);
+
+        var imgRow = document.createElement('div');
+        imgRow.className = 'imgrow';
+        var thumb = document.createElement('img');
+        thumb.className = 'thumb' + (it.image ? '' : ' empty');
+        if (it.image) { thumb.src = it.image; thumb.alt = ''; } else { thumb.alt = '+'; }
+        var fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/*';
+        fileInput.className = 'hidden';
+        var upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'btn ghost small';
+        upBtn.textContent = it.image ? 'تغيير الصورة' : 'إضافة صورة';
+        var delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn ghost small' + (it.image ? '' : ' hidden');
+        delBtn.textContent = 'شيل الصورة';
+
+        upBtn.addEventListener('click', function(){ fileInput.click(); });
+        fileInput.addEventListener('change', function(){
+          var f = fileInput.files && fileInput.files[0];
+          if (!f) return;
+          if (f.size > 5 * 1024 * 1024) { alert('الصورة كبيرة — أقصى حجم ٥ ميجا.'); return; }
+          upBtn.disabled = true; upBtn.textContent = 'بيرفع…';
+          api('/api/admin/upload', { method:'POST', headers:{'content-type': f.type || 'image/jpeg'}, body: f })
+            .then(function(r){ if (!r.ok) throw new Error('upload'); return r.json(); })
+            .then(function(d){
+              row.setAttribute('data-image', d.url);
+              thumb.src = d.url; thumb.classList.remove('empty');
+              delBtn.classList.remove('hidden');
+              return save(true);
+            })
+            .then(function(){ upBtn.textContent = 'تغيير الصورة'; })
+            .catch(function(){ alert('الصورة مش اترفعت. جرّب صورة تانية (JPG أو PNG).'); upBtn.textContent = 'إضافة صورة'; })
+            .finally(function(){ upBtn.disabled = false; });
+        });
+
+        delBtn.addEventListener('click', function(){
+          var u = row.getAttribute('data-image');
+          row.setAttribute('data-image', '');
+          thumb.removeAttribute('src'); thumb.classList.add('empty'); thumb.alt = '+';
+          delBtn.classList.add('hidden'); upBtn.textContent = 'إضافة صورة';
+          api('/api/admin/delete-image', { method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({url:u}) })
+            .then(function(){ return save(true); })
+            .catch(function(){});
+        });
+
+        imgRow.appendChild(thumb); imgRow.appendChild(upBtn); imgRow.appendChild(delBtn); imgRow.appendChild(fileInput);
+        row.appendChild(imgRow);
+        card.appendChild(row);
+      });
+
+      host.appendChild(card);
+    });
+
+    var bar = el('saveBar');
+    bar.classList.remove('hidden');
+    var st = document.createElement('p');
+    st.id = 'saveStatus';
+    st.className = 'status';
+    bar.querySelector('.inner').appendChild(st);
+  }
+
+  function enterEditor(){
+    hide('loadingCard'); hide('setupCard'); hide('loginCard');
+    show('editor');
+    el('logoutBtn').classList.remove('hidden');
+    el('pageTitle').textContent = 'تعديل الأسعار';
+    el('pageSub').textContent = 'غيّر الأرقام أو ارفع صورة لكل نوع، وبعدين اضغط حفظ.';
+    buildEditor();
+    el('saveBtn').addEventListener('click', function(){ save(false).catch(function(){}); });
+  }
+
+  el('logoutBtn').addEventListener('click', function(){
+    api('/api/admin/logout', {method:'POST'}).finally(function(){ location.reload(); });
+  });
+
+  // boot
+  api('/api/admin/session').then(function(r){ return r.json(); }).then(function(s){
+    if (s.authed) {
+      return api('/api/prices').then(function(r){ return r.json(); }).then(function(d){ doc = d; enterEditor(); });
+    }
+    hide('loadingCard');
+    if (!s.hasPassword) {
+      show('setupCard');
+      el('pageTitle').textContent = 'حدّد كلمة السر';
+      el('pageSub').textContent = 'أول مرة بس — بعد كده هتدخل بكلمة السر دي.';
+      el('setupBtn').addEventListener('click', function(){
+        var a = el('pw1').value, b = el('pw2').value;
+        if (a.length < 6) { status('setupStatus', 'كلمة السر لازم ٦ حروف أو أرقام على الأقل.', false); return; }
+        if (a !== b) { status('setupStatus', 'الكلمتين مش زي بعض.', false); return; }
+        el('setupBtn').disabled = true;
+        api('/api/admin/setup', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({password:a})})
+          .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, d:d}; }); })
+          .then(function(res){
+            if (!res.ok) { status('setupStatus', res.d.error === 'already_set' ? 'كلمة السر اتحددت قبل كده — اعمل تحديث وادخل بكلمتك.' : 'مش اتحفظ. جرّب تاني.', false); el('setupBtn').disabled = false; return; }
+            return api('/api/prices').then(function(r){ return r.json(); }).then(function(d){ doc = d; enterEditor(); });
+          })
+          .catch(function(){ status('setupStatus', 'مش اتحفظ. جرّب تاني.', false); el('setupBtn').disabled = false; });
+      });
+    } else {
+      show('loginCard');
+      el('pageTitle').textContent = 'تسجيل الدخول';
+      el('pageSub').textContent = 'لوحة التعديل محمية بكلمة سر.';
+      el('loginBtn').addEventListener('click', doLogin);
+      el('pwLogin').addEventListener('keydown', function(e){ if (e.key === 'Enter') doLogin(); });
+    }
+  }).catch(function(){
+    hide('loadingCard');
+    show('loginCard');
+    el('pageTitle').textContent = 'مشكلة في التحميل';
+    el('pageSub').textContent = 'حدّث الصفحة وجرّب تاني.';
+  });
+
+  function doLogin(){
+    var p = el('pwLogin').value;
+    if (!p) { status('loginStatus', 'اكتب كلمة السر.', false); return; }
+    el('loginBtn').disabled = true;
+    api('/api/admin/login', {method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify({password:p})})
+      .then(function(r){ return r.json().then(function(d){ return {ok:r.ok, status:r.status, d:d}; }); })
+      .then(function(res){
+        if (!res.ok) {
+          status('loginStatus', res.status === 429 ? 'محاولات كتير — استنى شوية وجرّب تاني.' : 'كلمة السر غلط.', false);
+          el('loginBtn').disabled = false;
+          return;
+        }
+        return api('/api/prices').then(function(r){ return r.json(); }).then(function(d){ doc = d; enterEditor(); });
+      })
+      .catch(function(){ status('loginStatus', 'مشكلة في الاتصال. جرّب تاني.', false); el('loginBtn').disabled = false; });
+  }
+})();
+</script>
+</body>
+</html>
