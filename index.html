@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B3D2E">
+<title>MixPlus+ | أسعار شراء الخردة بالكيلو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     كل حاجة بتتعدل في الصفحة موجودة هنا في البلوك ده.
+     غيّر الأرقام والكلام من هنا وخلاص، مفيش كود تحت محتاج تلمسه.
+     priceMin / priceMax : سعر الشراء بالكيلو (جنيه)
+     priceMin = null     : يعني "حسب المعاينة" ومفيش رقم ثابت
+     ============================================================ -->
+
+
+<style>
+  :root{
+    --ink:#12231D;
+    --ink-soft:#4B6157;
+    --line:#E2E9E4;
+    --bg:#F4F7F2;
+    --card:#FFFFFF;
+    --brand:#0B3D2E;
+    --brand-2:#12704F;
+    --accent:#C8F169;
+    --wa:#25D366;
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Cairo",-apple-system,"SF Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);
+    font-size:16px;line-height:1.65;
+    padding-bottom:96px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+
+  /* ---------- header ---------- */
+  header{
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(23,85,60,.55) 0%, transparent 55%),
+      linear-gradient(160deg,#0B3D2E 0%,#0F5238 55%,#12704F 100%);
+    color:#fff;
+    padding:22px 0 26px;
+    border-radius:0 0 26px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  header:after{
+    content:"";position:absolute;inset:auto -40px -70px auto;
+    width:220px;height:220px;border-radius:50%;
+    background:rgba(200,241,105,.12);
+  }
+  .brandrow{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:46px;height:46px;border-radius:14px;flex:0 0 auto;
+    background:var(--accent);color:#0B3D2E;
+    display:grid;place-items:center;font-weight:800;font-size:18px;
+    letter-spacing:-.5px;
+  }
+  .brandname{font-weight:800;font-size:19px;line-height:1.2}
+  .brandtag{font-size:12.5px;color:#CFE3D8;line-height:1.4}
+  h1{
+    font-size:27px;line-height:1.35;margin:18px 0 6px;font-weight:800;
+    letter-spacing:-.3px;
+  }
+  .subline{margin:0;color:#D8E8DF;font-size:14.5px}
+  .updated{
+    display:inline-flex;align-items:center;gap:7px;
+    margin-top:16px;padding:7px 13px;border-radius:999px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.18);
+    font-size:12.5px;font-weight:600;color:#EAF4EE;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+
+  /* ---------- notices ---------- */
+  .notice{
+    margin:16px 0 0;padding:13px 15px;border-radius:14px;
+    background:#FFF8E6;border:1px solid #F3E2B8;
+    font-size:13.5px;color:#6B5320;line-height:1.6;
+  }
+  .notice b{font-weight:800}
+
+  /* ---------- groups ---------- */
+  .group{margin-top:26px}
+  .grouphead{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+  .grouphead .ic{font-size:16px}
+  .grouphead h2{
+    font-size:15px;margin:0;font-weight:800;color:var(--brand);
+    letter-spacing:.2px;
+  }
+  .grouphead .rule{flex:1;height:1px;background:var(--line)}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:15px 16px;margin-bottom:10px;
+    box-shadow:0 1px 2px rgba(16,40,30,.04),0 8px 24px -18px rgba(16,40,30,.35);
+    display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:start;
+  }
+  .cname{font-weight:800;font-size:16.5px;line-height:1.35}
+  .csub{font-size:12.5px;color:var(--ink-soft);margin-top:1px;line-height:1.5}
+  .price{
+    text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .price .num{
+    font-size:21px;font-weight:800;color:var(--brand);letter-spacing:-.4px;
+    display:block;line-height:1.15;
+  }
+  .price .cur{font-size:11px;color:var(--ink-soft);font-weight:600;display:block}
+  .price.ask .num{font-size:15px;color:var(--ink-soft);font-weight:700}
+  .thumb{width:52px;height:52px;border-radius:12px;object-fit:cover;background:#F2F6F3;flex:0 0 auto;border:1px solid var(--line)}
+  .namerow{display:flex;gap:11px;align-items:center}
+  .cond{
+    grid-column:1/-1;margin-top:6px;padding-top:9px;border-top:1px dashed var(--line);
+    font-size:12.5px;color:var(--ink-soft);display:flex;gap:6px;align-items:flex-start;
+  }
+  .cond:before{content:"•";color:var(--brand-2);font-weight:800;line-height:1.2}
+
+  /* ---------- prep ---------- */
+  .prep{
+    margin-top:26px;background:#fff;border:1px solid var(--line);
+    border-radius:var(--radius);padding:16px 18px;
+  }
+  .prep h2{font-size:15px;margin:0 0 10px;font-weight:800;color:var(--brand)}
+  .prep ol{margin:0;padding-inline-start:18px;font-size:13.5px;color:#33473E}
+  .prep li{margin-bottom:7px}
+  .prep li:last-child{margin-bottom:0}
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:22px;padding:16px 0 8px;border-top:1px solid var(--line);
+    font-size:11.5px;color:#7A8C84;line-height:1.7;
+  }
+  footer .brandmini{font-weight:800;color:var(--brand);font-size:12.5px;display:block;margin-bottom:3px}
+
+  /* ---------- sticky whatsapp bar ---------- */
+  .cta{
+    position:fixed;inset-inline:0;bottom:0;z-index:40;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top,#F4F7F2 55%,rgba(244,247,242,0));
+    display:flex;gap:8px;justify-content:center;
+  }
+  .cta .inner{width:100%;max-width:560px;display:flex;gap:8px}
+  .wabtn{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--wa);color:#06301A;text-decoration:none;
+    font-weight:800;font-size:14.5px;padding:13px 10px;border-radius:15px;
+    box-shadow:0 10px 22px -12px rgba(37,211,102,.9);
+    border:1px solid rgba(0,0,0,.06);
+  }
+  .wabtn svg{width:19px;height:19px;flex:0 0 auto}
+  .wabtn span.small{font-weight:600;font-size:11px;opacity:.75;display:block;line-height:1}
+
+  /* ---------- edit ---------- */
+  .editbtn{
+    position:absolute;top:20px;inset-inline-start:16px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+    color:#fff;font-family:inherit;font-size:12px;font-weight:700;
+    padding:7px 12px;border-radius:999px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .editbtn svg{width:13px;height:13px}
+  .draftbar{
+    display:none;margin-top:12px;padding:10px 13px;border-radius:12px;
+    background:#E9F5EE;border:1px solid #C6E3D2;color:#1C5B3C;font-size:12px;font-weight:600;
+  }
+  .draftbar.on{display:block}
+
+  .sheet{position:fixed;inset:0;z-index:60;display:none}
+  .sheet.open{display:block}
+  .sheet .scrim{position:absolute;inset:0;background:rgba(8,24,18,.55);backdrop-filter:blur(2px)}
+  .sheet .panel{
+    position:absolute;inset-inline:0;bottom:0;max-height:88vh;overflow:auto;
+    background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+    animation:up .22s ease-out;
+  }
+  @keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+  .sheet h3{margin:0 0 4px;font-size:17px;font-weight:800}
+  .sheet .hint{font-size:12px;color:var(--ink-soft);margin:0 0 14px;line-height:1.6}
+  .row{display:grid;grid-template-columns:1fr 78px 78px;gap:8px;align-items:center;margin-bottom:9px}
+  .row label{font-size:13px;font-weight:700}
+  .row input{
+    font-family:inherit;font-size:15px;font-weight:700;text-align:center;
+    padding:10px 6px;border:1px solid var(--line);border-radius:11px;background:#FAFCFA;
+    color:var(--ink);width:100%;
+  }
+  .row input:focus{outline:2px solid #BFE3CE;border-color:#9FD3B6}
+  .cols{display:grid;grid-template-columns:1fr 78px 78px;gap:8px;font-size:10.5px;color:#8A9A92;margin-bottom:6px}
+  .sheet .actions{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:0;background:#fff;padding-top:10px}
+  .btn{
+    flex:1;font-family:inherit;font-weight:800;font-size:14.5px;padding:13px;border-radius:14px;
+    border:1px solid transparent;cursor:pointer;
+  }
+  .btn.primary{background:var(--brand);color:#fff}
+  .btn.ghost{background:#F2F6F3;color:var(--brand);border-color:var(--line)}
+  .btn.danger{flex:0 0 auto;background:#fff;color:#A23B2A;border-color:#F0D7D2;font-size:13px;padding-inline:14px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    
+    <div class="brandrow">
+      <div class="logo">M+</div>
+      <div>
+        <div class="brandname" id="brandName">MixPlus+</div>
+        <div class="brandtag">شراء خردة بالكيلو</div>
+      </div>
+    </div>
+    <h1 id="headline">بنشتري خردتك بالكيلو</h1>
+    <p class="subline" id="subline"></p>
+    <div class="updated"><span class="dot"></span><span id="updatedText"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice" id="noticeBox"></div>
+  
+  <div id="groups"></div>
+
+  <section class="prep">
+    <h2 id="prepTitle">قبل ما تيجي</h2>
+    <ol id="prepList"></ol>
+  </section>
+
+  <footer>
+    <span class="brandmini" id="footBrand">MixPlus+</span>
+    <div id="footNote"></div>
+    <div id="footMeta"></div>
+  </footer>
+</main>
+
+<div class="cta"><div class="inner" id="ctaInner"></div></div>
+
+<script>
+(function(){
+  var DATA = null;
+  var AR_DAYS = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  var AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+
+  function fmt(n){
+    if(n === null || n === undefined || n === '') return '';
+    return (Math.round(n*100)/100).toString();
+  }
+  function dateLabel(iso){
+    if(!iso) return '';
+    var d = new Date(iso + 'T12:00:00');
+    if(isNaN(d)) return iso;
+    return AR_DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + AR_MONTHS[d.getMonth()] + ' ' + d.getFullYear();
+  }
+  function priceText(it){
+    if(it.priceMin === null || it.priceMax === null || it.priceMin === undefined || it.priceMax === undefined || it.priceMin === '' || it.priceMax === '') return 'حسب المعاينة';
+    if(fmt(it.priceMin) === fmt(it.priceMax)) return fmt(it.priceMin);
+    return fmt(it.priceMin) + ' – ' + fmt(it.priceMax);
+  }
+  function waLink(number){
+    return 'https://wa.me/' + number + '?text=' + encodeURIComponent((DATA && DATA.whatsappMessage) || '');
+  }
+  function el(id){ return document.getElementById(id); }
+
+  function render(){
+    var updated = DATA.updatedAt;
+    document.title = DATA.brand + ' | أسعار شراء الخردة بالكيلو';
+    el('brandName').textContent = DATA.brand;
+    el('headline').textContent = DATA.headline;
+    el('subline').textContent = DATA.subline;
+    el('updatedText').textContent = 'آخر تحديث: ' + dateLabel(updated);
+
+    var qty = (DATA.quantityLine || '').replace('{minQty}', DATA.minQtyKg);
+    el('noticeBox').innerHTML = '<b>' + (DATA.noticeLine || '') + '</b><br>' + qty;
+
+    var host = el('groups');
+    host.innerHTML = '';
+    (DATA.groups || []).forEach(function(g){
+      var sec = document.createElement('section');
+      sec.className = 'group';
+      var head = document.createElement('div');
+      head.className = 'grouphead';
+      head.innerHTML = '<span class="ic">' + g.icon + '</span><h2>' + g.title + '</h2><span class="rule"></span>';
+      sec.appendChild(head);
+      (g.items || []).forEach(function(it){
+        var card = document.createElement('article');
+        card.className = 'card';
+        var ask = (priceText(it) === 'حسب المعاينة');
+        var img = it.image ? '<img class="thumb" src="' + it.image + '" alt="" loading="lazy">' : '';
+        card.innerHTML =
+          '<div class="namerow">' + img +
+            '<div>' +
+              '<div class="cname">' + it.name + '</div>' +
+              '<div class="csub">' + it.sub + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="price' + (ask ? ' ask' : '') + '">' +
+            '<span class="num">' + priceText(it) + '</span>' +
+            (ask ? '' : '<span class="cur">ج.م / كيلو</span>') +
+          '</div>' +
+          '<div class="cond">' + it.condition + '</div>';
+        sec.appendChild(card);
+      });
+      host.appendChild(sec);
+    });
+
+    var prep = el('prepList');
+    prep.innerHTML = '';
+    (DATA.prep || []).forEach(function(p){
+      var li = document.createElement('li');
+      li.textContent = p;
+      prep.appendChild(li);
+    });
+    el('prepTitle').textContent = DATA.prepTitle || '';
+
+    el('footBrand').textContent = DATA.brand;
+    el('footNote').textContent = DATA.footerNote || '';
+    var meta = [];
+    if(DATA.address) meta.push(DATA.address);
+    if(DATA.hours) meta.push(DATA.hours);
+    el('footMeta').textContent = meta.join(' • ');
+
+    var cta = el('ctaInner');
+    cta.innerHTML = '';
+    (DATA.whatsapp || []).forEach(function(w){
+      var a = document.createElement('a');
+      a.className = 'wabtn';
+      a.href = waLink(w.intl);
+      a.rel = 'noopener';
+      a.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.2.4-.4.5-.6.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 1.9 3 4.7 4.1 2.3.9 2.8.8 3.3.7.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.2-.3-.2-.6-.4Z"/><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .9.9-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg>' +
+        '<span style="text-align:start"><span class="small">' + w.label + '</span>' + w.local + '</span>';
+      cta.appendChild(a);
+    });
+  }
+
+  function fail(){
+    el('updatedText').textContent = 'تعذر تحميل الأسعار — جرّب تحديث الصفحة';
+    el('noticeBox').innerHTML = '<b>الأسعار مش متاحة دلوقتي.</b><br>حدّث الصفحة بعد شوية أو كلّمنا على واتساب.';
+  }
+
+  fetch('/api/prices', {cache: 'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('bad status'); return r.json(); })
+    .then(function(d){ DATA = d; render(); })
+    .catch(fail);
+})();
+</script>
+</body>
+</html>
