@@ -10,7 +10,7 @@ const DEFAULT_PRICES = __DEFAULT_PRICES__;
 
 const COOKIE_NAME = 'mp_sess';
 const SESSION_DAYS = 30;
-const ITER = 120000;
+const ITER = 100000;
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 const enc = new TextEncoder();
